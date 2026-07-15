@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — YouTube Video Batch Publisher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site">
+    <div class="mark"></div>
+    <div class="name">YouTube Video Batch Publisher
+      <span>by RippaX Labs, LLC</span>
+    </div>
+  </header>
+  <nav style="margin-bottom:28px">
+    <a href="index.html">Home</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+  </nav>
+
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: July 13, 2026</p>
+
+  <p>YouTube Video Batch Publisher ("the Extension") is a Chrome browser extension published by RippaX Labs, LLC ("we", "us") that helps users manage, publish, and schedule their own YouTube videos in bulk directly within YouTube Studio.</p>
+
+  <h2>Summary</h2>
+  <p>We do not operate any server and we do not collect, receive, or store your video data. Everything the Extension does with your YouTube content happens locally in your browser. The only personal data involved is the email address you provide to our payment processor if you choose to buy the optional Pro upgrade.</p>
+
+  <h2>Data We Collect</h2>
+  <p>We collect <strong>no</strong> data ourselves. The Extension has no backend server, sends no analytics, and makes no network requests to us.</p>
+  <p>If you purchase the optional Pro upgrade, our third-party payment processor (see <a href="#payments">Payments</a>) collects your <strong>email address</strong> in order to issue and verify your licence. We never receive or store your payment card details.</p>
+
+  <h2>What Is Stored Locally on Your Device</h2>
+  <p>The Extension uses Chrome's built-in storage APIs (<code>chrome.storage.sync</code> and <code>chrome.storage.local</code>) to save:</p>
+  <ul>
+    <li>Your preferences (default visibility, timezone, metadata templates, schedule settings)</li>
+    <li>Cached draft video titles, used by the scheduling wizard</li>
+    <li>Progress and results of your last batch operation</li>
+    <li>Your Pro licence status, cached from the payment processor</li>
+  </ul>
+  <p>This data stays on your device. Chrome may sync your preferences across your own browsers via your Google account using Chrome's built-in sync. It is never sent to any server controlled by us.</p>
+
+  <h2>How the Extension Interacts with YouTube Studio</h2>
+  <p>The Extension works by automating the YouTube Studio web interface on your behalf. When you click "Run", it reads video titles, descriptions, and draft status from the YouTube Studio page you already have open, and performs the clicks and form inputs needed to carry out the action you selected.</p>
+  <p>This content is processed only in your browser and is never transmitted off your device. The Extension does <strong>not</strong> use the YouTube Data API, does <strong>not</strong> access your Google account credentials, and acts only on the channel you are signed into.</p>
+  <p>The Extension never automates engagement of any kind — it will not generate views, likes, subscriptions, or comments.</p>
+
+  <h2 id="payments">Payments</h2>
+  <p>The optional Pro upgrade is handled by <a href="https://extensionpay.com" target="_blank" rel="noopener">ExtensionPay</a>, with card processing by <a href="https://stripe.com" target="_blank" rel="noopener">Stripe</a>. When you upgrade, you interact directly with their pages and provide your email address and payment details to them — not to us. We receive only your licence status (paid or not paid) and the email associated with the licence.</p>
+  <p>We do not process, see, or store payment card information. Please see <a href="https://extensionpay.com/privacy" target="_blank" rel="noopener">ExtensionPay's Privacy Policy</a> and <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe's Privacy Policy</a> for their practices.</p>
+
+  <h2>Permissions and Why They Are Needed</h2>
+  <ul>
+    <li><strong>activeTab</strong> — to act on the YouTube Studio tab you are viewing, only after you click Run</li>
+    <li><strong>scripting</strong> — to inject the automation script into YouTube Studio</li>
+    <li><strong>storage</strong> — to save your preferences and run state locally</li>
+    <li><strong>notifications</strong> — to show a local notification when a batch run finishes</li>
+    <li><strong>host permission (<code>studio.youtube.com</code>)</strong> — to run the automation on YouTube Studio pages; no other site is accessed</li>
+  </ul>
+
+  <h2>Third-Party Services</h2>
+  <p>The Extension communicates with <code>extensionpay.com</code> only to verify Pro licence status and to process optional payments. No other third-party service is used, and no analytics or tracking is included.</p>
+
+  <h2>Data Retention and Deletion</h2>
+  <p>Locally stored data is removed when you uninstall the Extension, or you can clear it at any time from the Results tab and Chrome's extension settings. To delete the email associated with a Pro licence, contact ExtensionPay or us using the link below.</p>
+
+  <h2>Children</h2>
+  <p>The Extension is a tool for video creators and is not directed at children under 13.</p>
+
+  <h2>Changes to This Policy</h2>
+  <p>We may update this Privacy Policy from time to time. Changes will be reflected in the "Last updated" date above.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this Privacy Policy? <a href="https://github.com/williamjiamin/batch-publisher-site/issues">Open an issue</a> on our public repository and we'll respond.</p>
+
+  <footer>
+    © 2026 RippaX Labs, LLC. All rights reserved.<br />
+    Not affiliated with, endorsed by, or sponsored by YouTube or Google LLC. YouTube is a trademark of Google LLC.
+  </footer>
+</body>
+</html>

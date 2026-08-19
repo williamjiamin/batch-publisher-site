@@ -1,0 +1,185 @@
+{
+  "id": "youtube-studio",
+  "version": "2026-07-15",
+  "verified": true,
+  "origins": [
+    "https://studio.youtube.com/*"
+  ],
+  "anchors": {
+    "draftRow": [
+      "ytcp-video-row",
+      "ytcp-video-list-cell-video"
+    ],
+    "videoTitle": [
+      "#video-title",
+      ".video-title-text",
+      "[id*='video-title']"
+    ],
+    "rowThumbImg": [
+      "img[src*='/vi/']",
+      "img[src*='/vi_webp/']",
+      "ytcp-video-thumbnail-with-info img",
+      "img"
+    ],
+    "visibilityCell": [
+      ".tablecell-visibility .label-span"
+    ],
+    "rowDescription": [
+      "div.description",
+      ".video-under-title-wrapper .description",
+      "#description-container"
+    ],
+    "editButton": [
+      ".edit-draft-button",
+      "button[aria-label='Edit draft']",
+      "#edit-button"
+    ],
+    "uploadModal": [
+      "ytcp-uploads-dialog",
+      ".ytcp-uploads-dialog",
+      "ytcp-dialog"
+    ],
+    "madeForKidsGroup": [
+      "ytkc-made-for-kids-select"
+    ],
+    "madeForKidsRadios": [
+      "ytkc-made-for-kids-select tp-yt-paper-radio-button",
+      "#made-for-kids-group tp-yt-paper-radio-button",
+      "#audience tp-yt-paper-radio-button"
+    ],
+    "stepper3": [
+      "#step-badge-3",
+      "#stepper-navigation-3",
+      "[step-title='Visibility']"
+    ],
+    "visibilitySelect": [
+      "ytcp-video-visibility-select",
+      "#privacy-radios"
+    ],
+    "privacyGroup": [
+      "ytcp-video-visibility-select #privacy-radios",
+      "#privacy-radios"
+    ],
+    "saveButton": [
+      "#done-button",
+      "#save-button",
+      "ytcp-button#done-button"
+    ],
+    "videoSaveButton": [
+      "#save",
+      "ytcp-button#save"
+    ],
+    "closeButton": [
+      "[aria-label='Close']",
+      "tp-yt-icon-button[aria-label='Close']",
+      ".close-button"
+    ],
+    "titleInput": [
+      "#title-textarea #textbox",
+      "#title-textarea textarea",
+      "#title-textarea div[contenteditable]"
+    ],
+    "descInput": [
+      "#description-textarea #textbox",
+      "#description-textarea textarea",
+      "#description-textarea div[contenteditable]"
+    ],
+    "datePickerTrigger": [
+      "#datepicker-trigger",
+      "ytcp-text-dropdown-trigger#datepicker-trigger"
+    ],
+    "dateTextInput": [
+      "ytcp-date-picker #input-2 input",
+      "ytcp-date-picker input",
+      "#input-2 input"
+    ],
+    "timeInput": [
+      "ytcp-datetime-picker #input-1 input",
+      "ytcp-datetime-picker input",
+      "#time-of-day-container input",
+      "ytcp-datetime-picker tp-yt-paper-input input"
+    ],
+    "scheduleSection": [
+      "#second-container",
+      "ytcp-video-visibility-select #second-container"
+    ],
+    "scrollableCalendar": [
+      "ytcp-scrollable-calendar",
+      "ytcp-date-picker"
+    ],
+    "notifyCheckbox": [
+      "#notify-subscribers",
+      "ytcp-video-visibility-select #notify-subscribers",
+      "tp-yt-paper-checkbox#notify-subscribers",
+      "ytcp-checkbox-lite#notify-subscribers"
+    ],
+    "nextButton": [
+      "#next-button",
+      "ytcp-button#next-button"
+    ],
+    "successDialog": [
+      "ytcp-uploads-still-processing-dialog",
+      "ytcp-video-share-dialog"
+    ],
+    "anyDialog": [
+      "ytcp-uploads-dialog",
+      "ytcp-uploads-still-processing-dialog",
+      "ytcp-video-share-dialog"
+    ],
+    "nextPageButton": [
+      "#navigate-after",
+      "ytcp-table-footer #navigate-after"
+    ],
+    "pageDescription": [
+      ".page-description",
+      "ytcp-table-footer .page-description"
+    ],
+    "playlistRow": [
+      "ytd-playlist-video-renderer"
+    ],
+    "menuButton": [
+      "#button.dropdown-trigger",
+      "button.dropdown-trigger",
+      "ytd-menu-renderer button"
+    ],
+    "menuList": [
+      "tp-yt-paper-listbox#items",
+      "tp-yt-paper-listbox"
+    ],
+    "thumbnail": [
+      "ytcp-video-thumbnail-with-info",
+      ".video-thumbnail"
+    ],
+    "channelName": [
+      "ytcp-navigation-drawer #entity-name",
+      "#navigation-drawer #entity-name",
+      "tp-yt-app-drawer #entity-name",
+      "#entity-name"
+    ]
+  },
+  "preflight": {
+    "publish_drafts": [
+      "draftRow"
+    ],
+    "smart_schedule": [
+      "draftRow"
+    ],
+    "bulk_metadata_template": [
+      "draftRow"
+    ],
+    "find_replace": [
+      "draftRow"
+    ],
+    "description_append": [
+      "draftRow"
+    ],
+    "scan": [
+      "draftRow"
+    ],
+    "sort_playlist": [
+      "playlistRow"
+    ],
+    "edit_one": [],
+    "edit_video": []
+  }
+}

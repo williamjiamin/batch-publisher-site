@@ -137,7 +137,8 @@ function validateContent(file, page) {
   const clauses = {
     'privacy.html': [
       date,
-      'the Extension opens a pre-filled GitHub issue URL carrying diagnostic text in its body parameter',
+      'during ordinary batch processing happens locally in your browser; if you explicitly click "Report it to the developer", the Extension opens a pre-filled GitHub issue URL carrying diagnostic text in its body parameter',
+      'separately, if you explicitly click "Report it to the developer", the Extension sends diagnostic text to GitHub in the pre-filled issue URL\'s body parameter',
       'During ordinary batch processing, this content is processed only in your browser and is never transmitted off your device (the only user-initiated exception is clicking "Report it to the developer"',
       'Problem reports and screenshots (only when you ask)',
       partialRedaction,

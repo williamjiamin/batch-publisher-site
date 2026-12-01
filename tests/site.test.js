@@ -124,14 +124,27 @@ test('privacy and support pages reject regression to categorical video-title or 
     ),
   );
 
+  const summaryClause = 'during ordinary batch processing happens locally in your browser; if you explicitly click "Report it to the developer", the Extension opens a pre-filled GitHub issue URL carrying diagnostic text in its body parameter';
+  const dataCollectionClause = 'separately, if you explicitly click "Report it to the developer", the Extension sends diagnostic text to GitHub in the pre-filled issue URL\'s body parameter';
+
+  const missingSummaryTrigger = privacy.replace(
+    'if you explicitly click "Report it to the developer", the Extension opens a pre-filled GitHub issue URL',
+    'the Extension opens a pre-filled GitHub issue URL',
+  );
+  assert.ok(validateContent('privacy.html', inspectHtml(missingSummaryTrigger)).includes('missing text: ' + summaryClause));
+
   const missingSummaryException = privacy.replace(
     'the Extension opens a pre-filled GitHub issue URL carrying diagnostic text in its <code>body</code> parameter',
     'everything stays local',
   );
+  assert.ok(validateContent('privacy.html', inspectHtml(missingSummaryException)).includes('missing text: ' + summaryClause));
+
+  const missingDataCollectionDisclosure = privacy.replace(
+    '; separately, if you explicitly click "Report it to the developer", the Extension sends diagnostic text to GitHub in the pre-filled issue URL\'s <code>body</code> parameter as described under <a href="#reporting-problems">Problem reports and screenshots</a>',
+    '',
+  );
   assert.ok(
-    validateContent('privacy.html', inspectHtml(missingSummaryException)).includes(
-      'missing text: the Extension opens a pre-filled GitHub issue URL carrying diagnostic text in its body parameter',
-    ),
+    validateContent('privacy.html', inspectHtml(missingDataCollectionDisclosure)).includes('missing text: ' + dataCollectionClause),
   );
 });
 

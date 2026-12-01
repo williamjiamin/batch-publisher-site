@@ -13,14 +13,17 @@
       <span>by RippaX Labs, LLC</span>
     </div>
   </header>
-  <nav style="margin-bottom:28px">
+  <nav aria-label="Main navigation">
     <a href="index.html">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
+    <a href="support.html">Support</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="privacy.html" aria-current="page">Privacy Policy</a>
+    <a href="privacy-spotify.html">Spotify Privacy</a>
     <a href="terms.html">Terms of Service</a>
   </nav>
 
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: August 18, 2026</p>
+  <p class="updated">Last updated: December 1, 2026</p>
 
   <p>YouTube Video Batch Publisher ("the Extension") is a Chrome browser extension published by RippaX Labs, LLC ("we", "us") that helps users manage, publish, and schedule their own YouTube videos in bulk directly within YouTube Studio.</p>
 
@@ -52,6 +55,12 @@
   <p>This content is processed only in your browser and is never transmitted off your device. The Extension does <strong>not</strong> use the YouTube Data API, does <strong>not</strong> access your Google account credentials, and acts only on the channel you are signed into.</p>
   <p>The Extension never automates engagement of any kind — it will not generate views, likes, subscriptions, or comments.</p>
 
+  <h2>Problem reports and screenshots (only when you ask)</h2>
+  <p>When a batch stops on a video, the Extension may keep a structural diagnostic (which step stopped and which on-page controls were missing, with no video titles or channel details) and a screenshot of the visible YouTube Studio tab in your browser's local storage. Nothing is uploaded. If you click "Report it to the developer", the Extension copies the diagnostic to your clipboard and opens a pre-filled public GitHub issue page that you review and submit yourself; a screenshot is only saved to your Downloads folder if you click to download it, and you decide whether to attach it.</p>
+
+  <h2>Limited Use</h2>
+  <p>The use of information received from YouTube Studio pages is limited to performing the batch actions you request. We do not sell or transfer user data to third parties, do not use or transfer it for purposes unrelated to the Extension's single purpose, and do not use or transfer it to determine creditworthiness or for lending purposes. The Extension's use of information complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+
   <h2 id="payments">Payments</h2>
   <p>The optional Pro upgrade is handled by <a href="https://extensionpay.com" target="_blank" rel="noopener">ExtensionPay</a>, with card processing by <a href="https://stripe.com" target="_blank" rel="noopener">Stripe</a>. When you upgrade, you interact directly with their pages and provide your email address and payment details to them — not to us. We receive only your licence status (paid or not paid) and the email associated with the licence.</p>
   <p>We do not process, see, or store payment card information. Please see <a href="https://extensionpay.com/privacy" target="_blank" rel="noopener">ExtensionPay's Privacy Policy</a> and <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe's Privacy Policy</a> for their practices.</p>
@@ -62,7 +71,8 @@
     <li><strong>scripting</strong> — to inject the automation script into YouTube Studio</li>
     <li><strong>storage</strong> — to save your preferences and run state locally</li>
     <li><strong>notifications</strong> — to show a local notification when a batch run finishes</li>
-    <li><strong>host permission (<code>studio.youtube.com</code>)</strong> — to run the automation on YouTube Studio pages; no other site is accessed</li>
+    <li><strong>host permission (<code>studio.youtube.com</code>)</strong> — to run the automation on YouTube Studio pages</li>
+    <li><strong>Content script on extensionpay.com</strong> — Only to receive the confirmation from the payment page after you choose to upgrade</li>
   </ul>
 
   <h2>Third-Party Services</h2>

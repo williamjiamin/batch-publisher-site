@@ -69,6 +69,19 @@
       "#save",
       "ytcp-button#save"
     ],
+    "videoVisibilityPanel": [
+      "ytcp-video-metadata-visibility #container",
+      "ytcp-video-metadata-visibility"
+    ],
+    "calendarMonth": [
+      ".calendar-month"
+    ],
+    "calendarMonthLabel": [
+      ".calendar-month-label"
+    ],
+    "calendarDay": [
+      "span.calendar-day"
+    ],
     "closeButton": [
       "[aria-label='Close']",
       "tp-yt-icon-button[aria-label='Close']",

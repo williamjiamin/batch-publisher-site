@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; Guides | YouTube Video Batch Publisher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site">
+    <div class="mark"></div>
+    <div class="name">YouTube Video Batch Publisher
+      <span>by RippaX Labs, LLC</span>
+    </div>
+  </header>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="support.html" aria-current="page">Support</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="privacy-spotify.html">Spotify Privacy</a>
+    <a href="terms.html">Terms of Service</a>
+  </nav>
+
+  <main>
+    <h1>Support &amp; Guides</h1>
+    <nav aria-label="On this page">
+      <a href="#interval-scheduling">Interval scheduling</a>
+      <a href="#playlist-sorter">Playlist sorter</a>
+      <a href="#reporting">General troubleshooting</a>
+    </nav>
+
+    <section id="interval-scheduling">
+      <h2>Schedule videos at a fixed interval</h2>
+      <p class="badge">Pro · v1.5.0+</p>
+      <p>Open YouTube Studio, open the extension, and select the <strong>Schedule</strong> tab.</p>
+      <ol class="steps">
+        <li><strong>Scan Drafts.</strong> Select the videos to schedule. To change dates for videos already on your channel, choose <strong>Reschedule Existing</strong>.</li>
+        <li><strong>Choose Pattern.</strong> Set <strong>Frequency</strong> to <strong>Time Interval (minutes / hours)</strong>.
+          <ul>
+            <li>Under <strong>Gap Between Videos</strong>, pick <strong>15 min</strong>, <strong>30 min</strong>, <strong>1 hr</strong>, <strong>2 hr</strong>, or <strong>6 hr</strong>. For a custom gap, enter a number and select <strong>Minutes</strong> or <strong>Hours</strong>.</li>
+            <li>Set <strong>Start Date</strong> and <strong>Time</strong>. Video 1 gets that slot in your local timezone. Each subsequent video gets a slot one interval later.</li>
+            <li>Choose <strong>Video Order</strong>. Use <strong>Episode order</strong> (Ep 1 → Ep N), <strong>List order</strong> (top → bottom, as shown in Studio), or <strong>Reverse list</strong> (bottom → top).</li>
+            <li>To keep releases within a daily window, enable <strong>Only publish between</strong> and set the start and end times. Without a window, intervals run continuously across midnight. Enable <strong>Skip weekends</strong> to schedule only on weekdays.</li>
+          </ul>
+        </li>
+        <li><strong>Preview each video's slot.</strong> The preview groups videos by day and flags unscheduled items, past slots, and overnight slots. Review those flags and use <strong>Dry Run</strong> before applying the schedule.</li>
+      </ol>
+    </section>
+
+    <section id="playlist-sorter">
+      <h2>Sort a playlist by episode</h2>
+      <p class="badge">v1.5.0+ · Sort Playlist</p>
+      <ol class="steps">
+        <li><strong>Open the playlist on YouTube.</strong> Use <code>https://www.youtube.com/playlist?list=...</code> for a playlist you can edit. Sorting is unavailable on Studio playlist pages (<code>studio.youtube.com/playlist/...</code>) and watch pages. In v1.5.4+, choose <strong>Open playlist on YouTube, ready to sort</strong> to go directly from either page to the playlist.</li>
+        <li><strong>Set YouTube's Sort dropdown to Manual.</strong> Other sort modes can reject or revert the sorter's <strong>Move to top</strong> action.</li>
+        <li><strong>Remove duplicate videos.</strong> If the same video ID appears twice, the sorter cannot position those entries reliably and stops. Remove the extra entry before retrying.</li>
+        <li><strong>Choose the episode order and run a preview.</strong> Open <strong>Sort Playlist</strong>. In v1.5.4+, choose Episode 1 → N or N → 1. Since v1.5.0, <strong>Dry Run</strong> opens the live playlist menu to check whether YouTube offers reordering before moving any videos.</li>
+      </ol>
+      <p class="callout"><strong>Long playlists and the 2026 YouTube menu.</strong> The v1.5.4 fixes reload collapsed continuation tails so the sorter sees the end of the list. It recognizes <code>yt-sheet-view-model</code> and <code>yt-list-item-view-model</code> menus across 15+ interface languages. It verifies each move in the page and stops after consecutive failures. These fixes are bundled in the pending <a href="changelog.html#v1-5-5">v1.5.5 Chrome Web Store update</a>.</p>
+    </section>
+
+    <section id="reporting">
+      <h2>General troubleshooting</h2>
+      <ul>
+        <li>Always try <strong>Dry Run</strong> first.</li>
+        <li>Open <kbd>chrome://extensions</kbd> to find your installed version, then compare it with the <a href="changelog.html">changelog</a>.</li>
+        <li>In the <strong>Results</strong> tab, choose <strong>Report it to the developer</strong>. This copies a local technical diagnostic without video titles or channel details and opens a public issue for you to review and submit. You can also <a href="https://github.com/williamjiamin/batch-publisher-site/issues">open an issue on GitHub</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 RippaX Labs, LLC. All rights reserved.<br />
+    Not affiliated with, endorsed by, or sponsored by YouTube or Google LLC. YouTube is a trademark of Google LLC.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Spotify Podcast Batch Publisher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site">
+    <div class="mark"></div>
+    <div class="name">Spotify Podcast Batch Publisher
+      <span>by RippaX Labs, LLC</span>
+    </div>
+  </header>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="support.html">Support</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="privacy-spotify.html" aria-current="page">Spotify Privacy</a>
+    <a href="terms.html">Terms of Service</a>
+  </nav>
+
+  <h1>Privacy Policy — Spotify Podcast Batch Publisher</h1>
+  <p class="updated">Last updated: December 1, 2026</p>
+
+  <p>Spotify Podcast Batch Publisher ("the Extension") is a Chrome browser extension published by RippaX Labs, LLC ("we", "us") that helps podcasters manage, edit, publish, and schedule their own podcast episodes in bulk directly within Spotify for Creators.</p>
+
+  <h2>Summary</h2>
+  <p>We do not operate any server and we do not collect, receive, or store your podcast data. Everything the Extension does with your episodes happens locally in your browser. The only personal data involved is the email address you provide to our payment processor if you choose to buy the optional Pro upgrade.</p>
+
+  <h2>Data We Collect</h2>
+  <p>We collect <strong>no</strong> data ourselves. The Extension has no backend server and sends no analytics. The <strong>only</strong> network requests it makes are to <code>extensionpay.com</code>, to verify whether you have purchased the optional Pro upgrade. It transmits nothing about you, your show, or your episodes.</p>
+  <p>If you purchase the optional Pro upgrade, our third-party payment processor (see <a href="#payments">Payments</a>) collects your <strong>email address</strong> in order to issue and verify your licence. We never receive or store your payment card details.</p>
+  <p>This build contains no automatic configuration downloads and no breakage-reporting mechanism. If a future version adds either, it will be disclosed here and will be controllable from the Extension's own settings before it ships.</p>
+
+  <h2>What Is Stored Locally on Your Device</h2>
+  <p>The Extension uses Chrome's built-in storage APIs (<code>chrome.storage.sync</code> and <code>chrome.storage.local</code>) to save:</p>
+  <ul>
+    <li>Your preferences (metadata templates, schedule settings, numbering start)</li>
+    <li>Cached episode titles and episode IDs from your most recent scan, used by the scheduling wizard</li>
+    <li>Progress and results of your last batch operation</li>
+    <li>Your Pro licence status, cached from the payment processor</li>
+  </ul>
+  <p>This data stays on your device. Chrome may sync your preferences across your own browsers via your Google account using Chrome's built-in sync. It is never sent to any server controlled by us.</p>
+
+  <h2>How the Extension Interacts with Spotify for Creators</h2>
+  <p>The Extension works by automating the Spotify for Creators web interface on your behalf. When you click "Run", it reads episode titles, descriptions, publish status, and episode IDs from the Spotify for Creators pages you are signed into, and performs the clicks and form inputs needed to carry out the action you selected — for example setting a publish date or applying a title template.</p>
+  <p>This content is processed only in your browser and is never transmitted off your device. The Extension does <strong>not</strong> use any Spotify API, does <strong>not</strong> access your Spotify account credentials, and acts only on the show you are signed into and have selected.</p>
+  <p>Every change is previewed before it is made: a Dry Run mode shows exactly what would change without saving anything, and the Extension verifies each value it writes by reading it back from the page before saving.</p>
+  <p>The Extension never automates engagement of any kind — it will not generate plays, follows, ratings, or comments.</p>
+
+  <h2 id="payments">Payments</h2>
+  <p>The optional Pro upgrade is handled by <a href="https://extensionpay.com" target="_blank" rel="noopener">ExtensionPay</a>, with card processing by <a href="https://stripe.com" target="_blank" rel="noopener">Stripe</a>. When you upgrade, you interact directly with their pages and provide your email address and payment details to them — not to us. We receive only your licence status (paid or not paid) and the email associated with the licence.</p>
+  <p>We do not process, see, or store payment card information. Please see <a href="https://extensionpay.com/privacy" target="_blank" rel="noopener">ExtensionPay's Privacy Policy</a> and <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe's Privacy Policy</a> for their practices.</p>
+
+  <h2>Permissions and Why They Are Needed</h2>
+  <ul>
+    <li><strong>activeTab</strong> — to act on the Spotify for Creators tab you are viewing, only after you click Run</li>
+    <li><strong>scripting</strong> — to inject the automation script into Spotify for Creators</li>
+    <li><strong>storage</strong> — to save your preferences and run state locally</li>
+    <li><strong>notifications</strong> — to show a local notification when a batch run finishes</li>
+    <li><strong>host permissions (<code>creators.spotify.com</code>, <code>podcasters.spotify.com</code>)</strong> — to run the automation on the Spotify for Creators dashboard; no other site is accessed</li>
+  </ul>
+
+  <h2>Third-Party Services</h2>
+  <p>The Extension communicates with <code>extensionpay.com</code> only to verify Pro licence status and to process optional payments. No other third-party service is used, and no analytics or tracking is included.</p>
+
+  <h2>Limited Use</h2>
+  <p>The use of information received from Spotify for Creators pages is limited to performing the batch actions you request. We do not sell or transfer user data to third parties, do not use or transfer it for purposes unrelated to the Extension's single purpose, and do not use or transfer it to determine creditworthiness or for lending purposes. The Extension's use of information complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+
+  <h2>Data Retention and Deletion</h2>
+  <p>Locally stored data is removed when you uninstall the Extension, or you can clear it at any time from Chrome's extension settings. To delete the email associated with a Pro licence, contact ExtensionPay or us using the link below.</p>
+
+  <h2>Children</h2>
+  <p>The Extension is a tool for podcast creators and is not directed at children under 13.</p>
+
+  <h2>Changes to This Policy</h2>
+  <p>We may update this Privacy Policy from time to time. Changes will be reflected in the "Last updated" date above.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this Privacy Policy? <a href="https://github.com/williamjiamin/batch-publisher-site/issues">Open an issue</a> on our public repository and we'll respond.</p>
+
+  <footer>
+    © 2026 RippaX Labs, LLC. All rights reserved.<br />
+    Not affiliated with, endorsed by, or sponsored by Spotify AB. Spotify is a trademark of Spotify AB.
+  </footer>
+</body>
+</html>

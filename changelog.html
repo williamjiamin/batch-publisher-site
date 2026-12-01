@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Changelog | YouTube Video Batch Publisher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site">
+    <div class="mark"></div>
+    <div class="name">YouTube Video Batch Publisher
+      <span>by RippaX Labs, LLC</span>
+    </div>
+  </header>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="support.html">Support</a>
+    <a href="changelog.html" aria-current="page">Changelog</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="privacy-spotify.html">Spotify Privacy</a>
+    <a href="terms.html">Terms of Service</a>
+  </nav>
+
+  <main>
+    <h1>Changelog</h1>
+    <p>The live Chrome Web Store version is <strong>v1.5.2</strong>. The pending v1.5.5 update includes the fixes from v1.5.3 and v1.5.4.</p>
+
+    <section id="v1-5-5">
+      <h2>v1.5.5 <span class="badge">Pending store review / release</span></h2>
+      <p class="release-date"><time datetime="2026-12-01">December 1, 2026</time></p>
+      <ul>
+        <li>Updated the <a href="privacy.html">privacy policy</a> with disclosures for problem reports and screenshots, Limited Use, and the payment-confirmation content script on extensionpay.com.</li>
+        <li>Cleaned up the release build. Extension permissions are unchanged.</li>
+      </ul>
+    </section>
+
+    <section id="v1-5-4">
+      <h2>v1.5.4 <span class="badge">Bundled in v1.5.5</span></h2>
+      <p class="release-date"><time datetime="2026-11-24">November 24, 2026</time></p>
+      <ul>
+        <li>Sort Playlist detects Studio and watch URLs and offers a one-click redirect to the YouTube playlist.</li>
+        <li>Recognizes the 2026 <code>yt-sheet-view-model</code> playlist menu in 15+ interface languages, reloads collapsed continuation tails, and supports Episode 1 → N and N → 1 sort orders.</li>
+        <li>Added an <strong>Already paid? Restore</strong> link for Pro users. Manifest V3 script injection errors now appear immediately.</li>
+      </ul>
+    </section>
+
+    <section id="v1-5-3">
+      <h2>v1.5.3 <span class="badge">Bundled in v1.5.5</span></h2>
+      <p class="release-date"><time datetime="2026-10-15">October 15, 2026</time></p>
+      <ul>
+        <li>Publishing continues past YouTube's “We're still checking your content” dialog.</li>
+        <li>The extension verifies the scheduled date after saving (BP-305).</li>
+      </ul>
+    </section>
+
+    <section id="v1-5-2">
+      <h2>v1.5.2 <span class="badge">Live in store</span></h2>
+      <p class="release-date"><time datetime="2026-10-14">October 14, 2026</time></p>
+      <ul>
+        <li>Detects the Visibility step for monetized channels in the YouTube Partner Program. Users can enable automatic answers for Ad suitability or pause and resume for manual checks.</li>
+        <li><strong>Report it to the developer</strong> copies a local diagnostic from Results.</li>
+      </ul>
+    </section>
+
+    <section id="v1-5-1">
+      <h2>v1.5.1</h2>
+      <p class="release-date"><time datetime="2026-10-12">October 12, 2026</time></p>
+      <ul>
+        <li>Find &amp; Replace and Description Append/Prepend now work on published and scheduled videos. Choose <strong>Tidy leftover double spaces</strong> to clean up spacing after edits.</li>
+        <li>Reschedule now shows results for the full batch.</li>
+      </ul>
+    </section>
+
+    <section id="v1-5-0">
+      <h2>v1.5.0</h2>
+      <p class="release-date"><time datetime="2026-08-22">August 22, 2026</time></p>
+      <ul>
+        <li><a href="support.html#interval-scheduling">Interval scheduling</a> adds 15m, 30m, 1h, 2h, and 6h gaps, custom minutes or hours, and an optional daily window. Video Order supports Episode, List, and Reverse.</li>
+        <li>Reschedule existing videos, set the Series counter start for <code>{{n}}</code>, and review individual schedule slots and warnings before applying.</li>
+        <li>Publish-time verification confirms the saved time, fixing the 12:00 AM scheduling issue.</li>
+        <li>The rewritten <a href="support.html#playlist-sorter">playlist sorter</a> loads the full list, verifies each move, and probes the live menu for reorder support during Dry Run.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 RippaX Labs, LLC. All rights reserved.<br />
+    Not affiliated with, endorsed by, or sponsored by YouTube or Google LLC. YouTube is a trademark of Google LLC.
+  </footer>
+</body>
+</html>

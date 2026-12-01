@@ -13,26 +13,30 @@
       <span>by RippaX Labs, LLC</span>
     </div>
   </header>
-  <nav style="margin-bottom:28px">
+  <nav aria-label="Main navigation">
     <a href="index.html">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
+    <a href="support.html">Support</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="privacy.html" aria-current="page">Privacy Policy</a>
+    <a href="privacy-spotify.html">Spotify Privacy</a>
     <a href="terms.html">Terms of Service</a>
   </nav>
 
-  <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: August 18, 2026</p>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: December 1, 2026</p>
 
   <p>YouTube Video Batch Publisher ("the Extension") is a Chrome browser extension published by RippaX Labs, LLC ("we", "us") that helps users manage, publish, and schedule their own YouTube videos in bulk directly within YouTube Studio.</p>
 
   <h2>Summary</h2>
-  <p>We do not operate any server and we do not collect, receive, or store your video data. Everything the Extension does with your YouTube content happens locally in your browser. The only personal data involved is the email address you provide to our payment processor if you choose to buy the optional Pro upgrade.</p>
+  <p>We do not operate any backend server and we do not collect, receive, or store your video data. Everything the Extension does with your YouTube content during ordinary batch processing happens locally in your browser; if you explicitly click "Report it to the developer", the Extension opens a pre-filled GitHub issue URL carrying diagnostic text in its <code>body</code> parameter, where identifying text from a video title or an unprefixed video ID can survive partial redaction (see <a href="#reporting-problems">Problem reports and screenshots</a>). The only default outbound request is fetching a static JSON selector configuration file on startup (which sends no YouTube account or video data, though standard HTTP request metadata such as your IP address and User-Agent is sent to the static hosting server — see <a href="#reliability">Automatic reliability updates</a>). Aside from any such user-initiated diagnostic draft and that startup HTTP request metadata, the only personal data involved is the email address you provide to our payment processor if you choose to buy the optional Pro upgrade.</p>
 
   <h2>Data We Collect</h2>
-  <p>We collect <strong>no</strong> data ourselves. The Extension has no backend server, sends no analytics, and by default transmits nothing about you or your videos. The only network requests involving our website are the two strictly optional, non-personal mechanisms described under <a href="#reliability">Automatic reliability updates</a> and <a href="#breakage">Anonymous breakage reports</a> below.</p>
+  <p>We collect <strong>no</strong> data ourselves. The Extension has no backend server, sends no analytics, and during ordinary batch processing your video titles, descriptions, and schedules stay in your browser. The only default outbound request is fetching a static JSON selector configuration file on startup (see <a href="#reliability">Automatic reliability updates</a>), which sends no YouTube account or video data, though standard HTTP request metadata such as your IP address and User-Agent is sent to the static hosting server (GitHub Pages); an opt-in, off-by-default non-personal breakage report mechanism is described under <a href="#breakage">Anonymous breakage reports</a> below; separately, if you explicitly click "Report it to the developer", the Extension sends diagnostic text to GitHub in the pre-filled issue URL's <code>body</code> parameter as described under <a href="#reporting-problems">Problem reports and screenshots</a>.</p>
   <p>If you purchase the optional Pro upgrade, our third-party payment processor (see <a href="#payments">Payments</a>) collects your <strong>email address</strong> in order to issue and verify your licence. We never receive or store your payment card details.</p>
 
   <h2 id="reliability">Automatic reliability updates</h2>
-  <p>To keep working when YouTube changes its interface, the Extension may periodically download a small configuration file (a list of page-element selectors — data, never executable code) from our static website. This is a normal outbound web request that sends no personal data and no information about you or your videos; it only downloads updated selectors. It can be disabled at any time in the Extension's options.</p>
+  <p>To keep working when YouTube changes its interface, the Extension checks for and periodically refreshes (on startup and at most once every 6 hours) a small static JSON configuration file (a list of page-element selectors — data, never executable code) from our static hosting server (GitHub Pages). This is a standard outbound web request that sends no YouTube account or video data (like any web request, the static hosting server — GitHub Pages — receives standard HTTP request metadata such as your IP address and User-Agent); it only downloads updated selectors and can be disabled at any time in the Extension's options.</p>
 
   <h2 id="breakage">Anonymous breakage reports (opt-in, off by default)</h2>
   <p>You may optionally enable "Send anonymous breakage reports" in the Extension's options. When — and only when — this is enabled <strong>and</strong> YouTube Studio changes its layout so that an action can no longer find the on-page controls it needs, the Extension sends a small diagnostic report so a fix can be shipped quickly. That report contains <strong>only</strong>: an internal adapter identifier (e.g. <code>youtube-studio</code>), the adapter version, the names of the on-page controls that could not be found (e.g. <code>draftRow</code>), and the Extension version. It contains <strong>no</strong> page URLs, <strong>no</strong> video or channel titles, <strong>no</strong> account information, and <strong>no</strong> device or user identifier. This setting is off unless you turn it on, and you can turn it off at any time.</p>
@@ -49,8 +53,14 @@
 
   <h2>How the Extension Interacts with YouTube Studio</h2>
   <p>The Extension works by automating the YouTube Studio web interface on your behalf. When you click "Run", it reads video titles, descriptions, and draft status from the YouTube Studio page you already have open, and performs the clicks and form inputs needed to carry out the action you selected.</p>
-  <p>This content is processed only in your browser and is never transmitted off your device. The Extension does <strong>not</strong> use the YouTube Data API, does <strong>not</strong> access your Google account credentials, and acts only on the channel you are signed into.</p>
+  <p>During ordinary batch processing, this content is processed only in your browser and is never transmitted off your device (the only user-initiated exception is clicking "Report it to the developer", which sends diagnostic text in a pre-filled GitHub issue URL's <code>body</code> parameter as described under <a href="#reporting-problems">Problem reports and screenshots</a>). The Extension does <strong>not</strong> use the YouTube Data API, does <strong>not</strong> access your Google account credentials, and acts only on the channel you are signed into.</p>
   <p>The Extension never automates engagement of any kind — it will not generate views, likes, subscriptions, or comments.</p>
+
+  <h2 id="reporting-problems">Problem reports and screenshots (only when you ask)</h2>
+  <p>When a batch stops on a video, the Extension may keep a structural diagnostic (which step stopped and which on-page controls were missing; redaction is partial — it masks UC/vid-prefixed IDs and paired double-quoted spans in the diagnostic snapshot, and masks only paired double-quoted spans in the Results error summary, so unprefixed video IDs may remain, and if a video title itself contains double quotes, words inside those quotes may remain in the error line) and a screenshot of the visible YouTube Studio tab in your browser's local storage. Nothing is sent automatically. If you click "Report it to the developer", the Extension copies the full diagnostic to your clipboard and opens a pre-filled GitHub issue page (sending the diagnostic text in the issue URL's <code>body</code> parameter to GitHub as soon as the draft opens), so please review the draft on GitHub before deciding whether to submit it publicly. Screenshots are never included in that link; a screenshot is only saved to your Downloads folder if you click to download it, and you decide whether to attach it.</p>
+
+  <h2>Limited Use</h2>
+  <p>The use of information received from YouTube Studio pages is limited to performing the batch actions you request. We do not sell user data, do not transfer user data to third parties (except when you choose to open a pre-filled GitHub issue report as described above), do not use or transfer it for purposes unrelated to the Extension's single purpose, and do not use or transfer it to determine creditworthiness or for lending purposes. The Extension's use of information complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
 
   <h2 id="payments">Payments</h2>
   <p>The optional Pro upgrade is handled by <a href="https://extensionpay.com" target="_blank" rel="noopener">ExtensionPay</a>, with card processing by <a href="https://stripe.com" target="_blank" rel="noopener">Stripe</a>. When you upgrade, you interact directly with their pages and provide your email address and payment details to them — not to us. We receive only your licence status (paid or not paid) and the email associated with the licence.</p>
@@ -62,11 +72,12 @@
     <li><strong>scripting</strong> — to inject the automation script into YouTube Studio</li>
     <li><strong>storage</strong> — to save your preferences and run state locally</li>
     <li><strong>notifications</strong> — to show a local notification when a batch run finishes</li>
-    <li><strong>host permission (<code>studio.youtube.com</code>)</strong> — to run the automation on YouTube Studio pages; no other site is accessed</li>
+    <li><strong>host permission (<code>studio.youtube.com</code>)</strong> — to run the automation on YouTube Studio pages</li>
+    <li><strong>Content script on extensionpay.com</strong> — Only to receive the confirmation from the payment page after you choose to upgrade</li>
   </ul>
 
   <h2>Third-Party Services</h2>
-  <p>The Extension communicates with <code>extensionpay.com</code> only to verify Pro licence status and to process optional payments. No other third-party service is used, and no analytics or tracking is included.</p>
+  <p>The Extension communicates with <code>extensionpay.com</code> only to verify Pro licence status and to process optional payments. When you explicitly click "Report it to the developer", it also opens a pre-filled issue draft on <code>github.com</code> with the diagnostic text in the URL's <code>body</code> parameter; publishing that issue is a separate step you choose. No other third-party service is used, and no analytics or tracking is included.</p>
 
   <h2>Data Retention and Deletion</h2>
   <p>Locally stored data is removed when you uninstall the Extension, or you can clear it at any time from the Results tab and Chrome's extension settings. To delete the email associated with a Pro licence, contact ExtensionPay or us using the link below.</p>
@@ -79,6 +90,7 @@
 
   <h2>Contact</h2>
   <p>Questions about this Privacy Policy? <a href="https://github.com/williamjiamin/batch-publisher-site/issues">Open an issue</a> on our public repository and we'll respond.</p>
+  </main>
 
   <footer>
     © 2026 RippaX Labs, LLC. All rights reserved.<br />

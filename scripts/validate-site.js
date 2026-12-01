@@ -143,11 +143,12 @@ function validateContent(file, page) {
       'body parameter',
     ],
     'privacy-spotify.html': [date, 'Limited Use', 'Spotify Podcast Batch Publisher', 'Content script on extensionpay.com'],
+    'support.html': ['words inside those quotes may remain in the error line', 'body parameter'],
     'changelog.html': Array.from({ length: 6 }, (_, i) => 'v1.5.' + i),
   };
   const errors = (clauses[file] || []).filter(text => !page.text.includes(text)).map(text => `missing text: ${text}`);
-  if (file === 'privacy.html' && /\bno video titles\b/i.test(page.text)) {
-    errors.push('overstated redaction claim: no video titles');
+  if (/\b(?:no|without)\s+video\s+titles\b/i.test(page.text)) {
+    errors.push('overstated redaction claim: video titles');
   }
   if (file === 'support.html') {
     for (const id of ['interval-scheduling', 'playlist-sorter', 'reporting']) {

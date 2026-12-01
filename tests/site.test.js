@@ -76,15 +76,17 @@ test('required policy clauses must appear in the body, outside comments', () => 
   }
 });
 
-test('privacy policy rejects regression to categorical no-video-titles diagnostic claim', () => {
-  const privacy = read('privacy.html');
-  assert.doesNotMatch(privacy, /\bno video titles\b/i);
-  const regressed = privacy.replace(
-    'the report strips video IDs and quoted text, though if a video title itself contains double quotes, words inside those quotes may remain in the error line',
-    'with no video titles or channel details',
-  );
-  const errors = validateContent('privacy.html', inspectHtml(regressed));
-  assert.ok(errors.includes('overstated redaction claim: no video titles'));
+test('privacy and support pages reject regression to categorical no-video-titles diagnostic claim', () => {
+  for (const file of ['privacy.html', 'support.html']) {
+    const html = read(file);
+    assert.doesNotMatch(html, /\b(?:no|without)\s+video\s+titles\b/i);
+    const regressed = html.replace(
+      /words inside those quotes may remain in the error line/,
+      'without video titles or channel details',
+    );
+    const errors = validateContent(file, inspectHtml(regressed));
+    assert.ok(errors.includes('overstated redaction claim: video titles'), file);
+  }
 });
 
 test('published pack satisfies the schema and byte limit', () => {

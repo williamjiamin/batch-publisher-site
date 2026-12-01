@@ -137,8 +137,13 @@ function validateContent(file, page) {
   const clauses = {
     'privacy.html': [
       date,
-      'during ordinary batch processing happens locally in your browser; if you explicitly click "Report it to the developer", the Extension opens a pre-filled GitHub issue URL carrying diagnostic text in its body parameter',
+      'during ordinary batch processing happens locally in your browser; if you explicitly click "Report it to the developer", the Extension opens a pre-filled GitHub issue URL carrying diagnostic text in its body parameter, where identifying text from a video title or an unprefixed video ID can survive partial redaction',
+      'Aside from any such user-initiated diagnostic draft and that startup HTTP request metadata, the only personal data involved is the email address you provide to our payment processor if you choose to buy the optional Pro upgrade.',
+      'The only default outbound request is fetching a static JSON selector configuration file on startup (see Automatic reliability updates',
+      'which sends no YouTube account or video data, though standard HTTP request metadata such as your IP address and User-Agent is sent to the static hosting server (GitHub Pages)',
       'separately, if you explicitly click "Report it to the developer", the Extension sends diagnostic text to GitHub in the pre-filled issue URL\'s body parameter',
+      'on startup and at most once every 6 hours',
+      'sends no YouTube account or video data (like any web request, the static hosting server — GitHub Pages — receives standard HTTP request metadata such as your IP address and User-Agent); it only downloads updated selectors and can be disabled at any time in the Extension\'s options.',
       'During ordinary batch processing, this content is processed only in your browser and is never transmitted off your device (the only user-initiated exception is clicking "Report it to the developer"',
       'Problem reports and screenshots (only when you ask)',
       partialRedaction,
@@ -165,6 +170,18 @@ function validateContent(file, page) {
   }
   if (file === 'privacy.html' && /\bis never transmitted off your device\s*\./i.test(page.text)) {
     errors.push('unqualified off-device claim');
+  }
+  if (file === 'privacy.html' && /(?:^|[.!?]\s+)The only personal data involved is the email address\b/.test(page.text)) {
+    errors.push('unqualified personal-data summary claim');
+  }
+  if (file === 'privacy.html' && /\bby default transmits nothing\b/i.test(page.text)) {
+    errors.push('overstated default-transmission claim');
+  }
+  if (file === 'privacy.html' && /\btwo strictly optional\b/i.test(page.text)) {
+    errors.push('inaccurate optional-reliability claim');
+  }
+  if (file === 'privacy.html' && /\bsends no personal data\b/i.test(page.text)) {
+    errors.push('overstated no-personal-data reliability claim');
   }
   if (file === 'support.html') {
     for (const id of ['interval-scheduling', 'playlist-sorter', 'reporting']) {

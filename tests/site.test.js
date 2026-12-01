@@ -69,6 +69,8 @@ test('required policy clauses must appear in the body, outside comments', () => 
   const partialRedaction = 'redaction is partial — it masks UC/vid-prefixed IDs and paired double-quoted spans in the diagnostic snapshot, and masks only paired double-quoted spans in the Results error summary, so unprefixed video IDs may remain';
   for (const [file, clause] of [
     ['privacy.html', 'Content script on extensionpay.com'],
+    ['privacy.html', 'Aside from any such user-initiated diagnostic draft and that startup HTTP request metadata, the only personal data involved is the email address you provide to our payment processor if you choose to buy the optional Pro upgrade.'],
+    ['privacy.html', 'on startup and at most once every 6 hours'],
     ['privacy.html', 'if a video title itself contains double quotes, words inside those quotes may remain in the error line'],
     ['privacy.html', partialRedaction],
     ['privacy.html', 'do not transfer user data to third parties (except when you choose to open a pre-filled GitHub issue report as described above)'],
@@ -124,8 +126,11 @@ test('privacy and support pages reject regression to categorical video-title or 
     ),
   );
 
-  const summaryClause = 'during ordinary batch processing happens locally in your browser; if you explicitly click "Report it to the developer", the Extension opens a pre-filled GitHub issue URL carrying diagnostic text in its body parameter';
+  const summaryClause = 'during ordinary batch processing happens locally in your browser; if you explicitly click "Report it to the developer", the Extension opens a pre-filled GitHub issue URL carrying diagnostic text in its body parameter, where identifying text from a video title or an unprefixed video ID can survive partial redaction';
+  const summaryPersonalClause = 'Aside from any such user-initiated diagnostic draft and that startup HTTP request metadata, the only personal data involved is the email address you provide to our payment processor if you choose to buy the optional Pro upgrade.';
+  const dataCollectionFetchClause = 'which sends no YouTube account or video data, though standard HTTP request metadata such as your IP address and User-Agent is sent to the static hosting server (GitHub Pages)';
   const dataCollectionClause = 'separately, if you explicitly click "Report it to the developer", the Extension sends diagnostic text to GitHub in the pre-filled issue URL\'s body parameter';
+  const reliabilityClause = 'sends no YouTube account or video data (like any web request, the static hosting server — GitHub Pages — receives standard HTTP request metadata such as your IP address and User-Agent); it only downloads updated selectors and can be disabled at any time in the Extension\'s options.';
 
   const missingSummaryTrigger = privacy.replace(
     'if you explicitly click "Report it to the developer", the Extension opens a pre-filled GitHub issue URL',
@@ -134,10 +139,27 @@ test('privacy and support pages reject regression to categorical video-title or 
   assert.ok(validateContent('privacy.html', inspectHtml(missingSummaryTrigger)).includes('missing text: ' + summaryClause));
 
   const missingSummaryException = privacy.replace(
-    'the Extension opens a pre-filled GitHub issue URL carrying diagnostic text in its <code>body</code> parameter',
+    'the Extension opens a pre-filled GitHub issue URL carrying diagnostic text in its <code>body</code> parameter, where identifying text from a video title or an unprefixed video ID can survive partial redaction',
     'everything stays local',
   );
   assert.ok(validateContent('privacy.html', inspectHtml(missingSummaryException)).includes('missing text: ' + summaryClause));
+
+  const unqualifiedPersonalSummary = privacy.replace(
+    'Aside from any such user-initiated diagnostic draft and that startup HTTP request metadata, the only personal data involved is the email address',
+    'The only personal data involved is the email address',
+  );
+  const personalSummaryErrors = validateContent('privacy.html', inspectHtml(unqualifiedPersonalSummary));
+  assert.ok(personalSummaryErrors.includes('missing text: ' + summaryPersonalClause));
+  assert.ok(personalSummaryErrors.includes('unqualified personal-data summary claim'));
+
+  const regressedDefaultFetch = privacy.replace(
+    'and during ordinary batch processing your video titles, descriptions, and schedules stay in your browser. The only default outbound request is fetching a static JSON selector configuration file on startup (see <a href="#reliability">Automatic reliability updates</a>), which sends no YouTube account or video data, though standard HTTP request metadata such as your IP address and User-Agent is sent to the static hosting server (GitHub Pages)',
+    'and by default transmits nothing about you or your videos. The only network requests involving our website are the two strictly optional, non-personal mechanisms',
+  );
+  const defaultFetchErrors = validateContent('privacy.html', inspectHtml(regressedDefaultFetch));
+  assert.ok(defaultFetchErrors.includes('missing text: ' + dataCollectionFetchClause));
+  assert.ok(defaultFetchErrors.includes('overstated default-transmission claim'));
+  assert.ok(defaultFetchErrors.includes('inaccurate optional-reliability claim'));
 
   const missingDataCollectionDisclosure = privacy.replace(
     '; separately, if you explicitly click "Report it to the developer", the Extension sends diagnostic text to GitHub in the pre-filled issue URL\'s <code>body</code> parameter as described under <a href="#reporting-problems">Problem reports and screenshots</a>',
@@ -145,6 +167,19 @@ test('privacy and support pages reject regression to categorical video-title or 
   );
   assert.ok(
     validateContent('privacy.html', inspectHtml(missingDataCollectionDisclosure)).includes('missing text: ' + dataCollectionClause),
+  );
+
+  const regressedReliability = privacy.replace(
+    'This is a standard outbound web request that sends no YouTube account or video data (like any web request, the static hosting server — GitHub Pages — receives standard HTTP request metadata such as your IP address and User-Agent); it only downloads updated selectors and can be disabled at any time in the Extension\'s options.',
+    'This is a normal outbound web request that sends no personal data and no information about you or your videos; it only downloads updated selectors. It can be disabled at any time in the Extension\'s options.',
+  );
+  const reliabilityErrors = validateContent('privacy.html', inspectHtml(regressedReliability));
+  assert.ok(reliabilityErrors.includes('missing text: ' + reliabilityClause));
+  assert.ok(reliabilityErrors.includes('overstated no-personal-data reliability claim'));
+
+  const missingReliabilitySchedule = privacy.replace(' (on startup and at most once every 6 hours)', '');
+  assert.ok(
+    validateContent('privacy.html', inspectHtml(missingReliabilitySchedule)).includes('missing text: on startup and at most once every 6 hours'),
   );
 });
 

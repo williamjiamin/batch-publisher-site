@@ -134,11 +134,21 @@ function inspectHtml(html) {
 function validateContent(file, page) {
   const date = 'Last updated: December 1, 2026';
   const clauses = {
-    'privacy.html': [date, 'Problem reports and screenshots (only when you ask)', 'Limited Use', 'Content script on extensionpay.com', 'body parameter'],
+    'privacy.html': [
+      date,
+      'Problem reports and screenshots (only when you ask)',
+      'if a video title itself contains double quotes, words inside those quotes may remain in the error line',
+      'Limited Use',
+      'Content script on extensionpay.com',
+      'body parameter',
+    ],
     'privacy-spotify.html': [date, 'Limited Use', 'Spotify Podcast Batch Publisher', 'Content script on extensionpay.com'],
     'changelog.html': Array.from({ length: 6 }, (_, i) => 'v1.5.' + i),
   };
   const errors = (clauses[file] || []).filter(text => !page.text.includes(text)).map(text => `missing text: ${text}`);
+  if (file === 'privacy.html' && /\bno video titles\b/i.test(page.text)) {
+    errors.push('overstated redaction claim: no video titles');
+  }
   if (file === 'support.html') {
     for (const id of ['interval-scheduling', 'playlist-sorter', 'reporting']) {
       if (!page.ids.has(id)) errors.push(`missing section: ${id}`);

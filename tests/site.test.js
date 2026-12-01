@@ -68,11 +68,23 @@ test('HTML inspection checks structure, real attributes and duplicate ids', () =
 test('required policy clauses must appear in the body, outside comments', () => {
   for (const [file, clause] of [
     ['privacy.html', 'Content script on extensionpay.com'],
+    ['privacy.html', 'if a video title itself contains double quotes, words inside those quotes may remain in the error line'],
     ['privacy-spotify.html', 'Last updated: December 1, 2026'],
   ]) {
     const raw = read(file).replace(clause, '<!-- ' + clause + ' -->');
     assert.ok(validateContent(file, inspectHtml(raw)).includes('missing text: ' + clause));
   }
+});
+
+test('privacy policy rejects regression to categorical no-video-titles diagnostic claim', () => {
+  const privacy = read('privacy.html');
+  assert.doesNotMatch(privacy, /\bno video titles\b/i);
+  const regressed = privacy.replace(
+    'the report strips video IDs and quoted text, though if a video title itself contains double quotes, words inside those quotes may remain in the error line',
+    'with no video titles or channel details',
+  );
+  const errors = validateContent('privacy.html', inspectHtml(regressed));
+  assert.ok(errors.includes('overstated redaction claim: no video titles'));
 });
 
 test('published pack satisfies the schema and byte limit', () => {

@@ -9,7 +9,15 @@ const requiredFiles = [
   'privacy-spotify.html', 'terms.html', 'style.css', packFile,
 ];
 const packKeys = new Set(['id', 'version', 'verified', 'origins', 'anchors', 'preflight']);
-const requiredAnchors = ['videoVisibilityPanel', 'calendarMonth', 'calendarMonthLabel', 'calendarDay'];
+const requiredAnchors = [
+  'draftRow', 'videoTitle', 'rowThumbImg', 'visibilityCell', 'rowDescription', 'editButton',
+  'uploadModal', 'madeForKidsGroup', 'madeForKidsRadios', 'stepper3', 'visibilitySelect',
+  'privacyGroup', 'saveButton', 'videoSaveButton', 'videoVisibilityPanel', 'calendarMonth',
+  'calendarMonthLabel', 'calendarDay', 'closeButton', 'titleInput', 'descInput',
+  'datePickerTrigger', 'dateTextInput', 'timeInput', 'scheduleSection', 'scrollableCalendar',
+  'notifyCheckbox', 'nextButton', 'successDialog', 'anyDialog', 'nextPageButton',
+  'pageDescription', 'playlistRow', 'menuButton', 'menuList', 'thumbnail', 'channelName',
+];
 const voidElements = new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
 
 function validatePack(raw) {
@@ -126,8 +134,8 @@ function inspectHtml(html) {
 function validateContent(file, page) {
   const date = 'Last updated: December 1, 2026';
   const clauses = {
-    'privacy.html': [date, 'Problem reports and screenshots (only when you ask)', 'Limited Use', 'Content script on extensionpay.com'],
-    'privacy-spotify.html': [date, 'Limited Use', 'Spotify Podcast Batch Publisher'],
+    'privacy.html': [date, 'Problem reports and screenshots (only when you ask)', 'Limited Use', 'Content script on extensionpay.com', 'body parameter'],
+    'privacy-spotify.html': [date, 'Limited Use', 'Spotify Podcast Batch Publisher', 'Content script on extensionpay.com'],
     'changelog.html': Array.from({ length: 6 }, (_, i) => 'v1.5.' + i),
   };
   const errors = (clauses[file] || []).filter(text => !page.text.includes(text)).map(text => `missing text: ${text}`);

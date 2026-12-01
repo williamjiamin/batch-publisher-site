@@ -39,7 +39,7 @@
         <li><strong>Choose Pattern.</strong> Set <strong>Frequency</strong> to <strong>Time Interval (minutes / hours)</strong>.
           <ul>
             <li>Under <strong>Gap Between Videos</strong>, pick <strong>15 min</strong>, <strong>30 min</strong>, <strong>1 hr</strong>, <strong>2 hr</strong>, or <strong>6 hr</strong>. For a custom gap, enter a number and select <strong>Minutes</strong> or <strong>Hours</strong>.</li>
-            <li>Set <strong>Start Date</strong> and <strong>Time</strong>. Video 1 gets that slot in your local timezone. Each subsequent video gets a slot one interval later.</li>
+            <li>Set <strong>Start Date</strong> and <strong>Time</strong>. Video 1 takes that slot in your local timezone unless <strong>Only publish between</strong> or <strong>Skip weekends</strong> pushes it forward to the next valid window or weekday; each subsequent video gets a slot one interval later.</li>
             <li>Choose <strong>Video Order</strong>. Use <strong>Episode order</strong> (Ep 1 → Ep N), <strong>List order</strong> (top → bottom, as shown in Studio), or <strong>Reverse list</strong> (bottom → top).</li>
             <li>To keep releases within a daily window, enable <strong>Only publish between</strong> and set the start and end times. Without a window, intervals run continuously across midnight. Enable <strong>Skip weekends</strong> to schedule only on weekdays.</li>
           </ul>
@@ -49,13 +49,13 @@
     </section>
 
     <section id="playlist-sorter">
-      <h2>Sort a playlist by episode</h2>
-      <p class="badge">v1.5.0+ · Sort Playlist</p>
+      <h2>Sort a playlist by title or episode</h2>
+      <p class="badge">v1.5.0+ · Sort Playlist (Episode order in pending v1.5.5)</p>
       <ol class="steps">
-        <li><strong>Open the playlist on YouTube.</strong> Use <code>https://www.youtube.com/playlist?list=...</code> for a playlist you can edit. Sorting is unavailable on Studio playlist pages (<code>studio.youtube.com/playlist/...</code>) and watch pages. In v1.5.4+, choose <strong>Open playlist on YouTube, ready to sort</strong> to go directly from either page to the playlist.</li>
+        <li><strong>Open the playlist on YouTube.</strong> Use <code>https://www.youtube.com/playlist?list=...</code> for a playlist you can edit. Sorting is unavailable on Studio playlist pages (<code>studio.youtube.com/playlist/...</code>) and watch pages. In v1.5.4+ (bundled in pending v1.5.5), choose <strong>Open playlist on YouTube, ready to sort</strong> to go directly from either page to the playlist.</li>
         <li><strong>Set YouTube's Sort dropdown to Manual.</strong> Other sort modes can reject or revert the sorter's <strong>Move to top</strong> action.</li>
         <li><strong>Remove duplicate videos.</strong> If the same video ID appears twice, the sorter cannot position those entries reliably and stops. Remove the extra entry before retrying.</li>
-        <li><strong>Choose the episode order and run a preview.</strong> Open <strong>Sort Playlist</strong>. In v1.5.4+, choose Episode 1 → N or N → 1. Since v1.5.0, <strong>Dry Run</strong> opens the live playlist menu to check whether YouTube offers reordering before moving any videos.</li>
+        <li><strong>Choose a sort order and run a preview.</strong> Open <strong>Sort Playlist</strong> and choose <strong>A → Z (Ascending)</strong> or <strong>Z → A (Descending)</strong> (available in live v1.5.2 and earlier), or <strong>Episode 1 → N</strong> / <strong>Episode N → 1</strong> (added in v1.5.4+, bundled in the pending <a href="changelog.html#v1-5-5">v1.5.5 store update</a>). Since v1.5.0, <strong>Dry Run</strong> opens the live playlist menu to check whether YouTube offers reordering before moving any videos.</li>
       </ol>
       <p class="callout"><strong>Long playlists and the 2026 YouTube menu.</strong> The v1.5.4 fixes reload collapsed continuation tails so the sorter sees the end of the list. It recognizes <code>yt-sheet-view-model</code> and <code>yt-list-item-view-model</code> menus across 15+ interface languages. It verifies each move in the page and stops after consecutive failures. These fixes are bundled in the pending <a href="changelog.html#v1-5-5">v1.5.5 Chrome Web Store update</a>.</p>
     </section>

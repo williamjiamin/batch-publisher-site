@@ -17,11 +17,13 @@ test('published site and selector pack pass all checks', () => {
   assert.deepEqual(validateSite(root), []);
 });
 
-test('every required page has the same six navigation links and marks its current page', () => {
+test('every required page has the same six navigation links, marks its current page, and includes a main landmark', () => {
   const pages = ['index', 'support', 'changelog', 'privacy', 'privacy-spotify', 'terms'];
   const labels = ['Home', 'Support', 'Changelog', 'Privacy Policy', 'Spotify Privacy', 'Terms of Service'];
   for (const current of pages) {
-    const nav = read(current + '.html').match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/)[1];
+    const html = read(current + '.html');
+    assert.match(html, /<main>[\s\S]*<\/main>/, current + '.html missing <main> landmark');
+    const nav = html.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/)[1];
     const links = [...nav.matchAll(/<a href="([^"]+)"( aria-current="page")?>([^<]+)<\/a>/g)];
     assert.deepEqual(links.map(m => [m[1], !!m[2], m[3]]),
       pages.map((page, i) => [page + '.html', page === current, labels[i]]));
@@ -91,6 +93,7 @@ test('pack rejects invalid JSON, unknown fields, invalid metadata and anchor reg
     [p => { p.anchors = []; }, /anchors must be an object/],
     [p => { p.anchors = {}; }, /at least 37/],
     [p => { delete p.anchors.calendarDay; }, /missing anchor: calendarDay/],
+    [p => { delete p.anchors.saveButton; p.anchors.unrelatedAnchor = ['a']; }, /missing anchor: saveButton/],
     [p => { p.anchors['bad-name'] = ['a']; }, /invalid anchor name/],
     [p => { p.anchors.calendarDay = []; }, /non-empty array/],
     [p => { p.anchors.calendarDay = ['']; }, /invalid selector/],

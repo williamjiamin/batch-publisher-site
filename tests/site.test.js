@@ -66,27 +66,73 @@ test('HTML inspection checks structure, real attributes and duplicate ids', () =
 });
 
 test('required policy clauses must appear in the body, outside comments', () => {
+  const partialRedaction = 'redaction is partial — it masks UC/vid-prefixed IDs and paired double-quoted spans in the diagnostic snapshot, and masks only paired double-quoted spans in the Results error summary, so unprefixed video IDs may remain';
   for (const [file, clause] of [
     ['privacy.html', 'Content script on extensionpay.com'],
     ['privacy.html', 'if a video title itself contains double quotes, words inside those quotes may remain in the error line'],
+    ['privacy.html', partialRedaction],
+    ['privacy.html', 'do not transfer user data to third parties (except when you choose to open a pre-filled GitHub issue report as described above)'],
+    ['support.html', 'if a video title contains double quotes, words inside those quotes may remain in the error line'],
+    ['support.html', partialRedaction],
     ['privacy-spotify.html', 'Last updated: December 1, 2026'],
   ]) {
     const raw = read(file).replace(clause, '<!-- ' + clause + ' -->');
-    assert.ok(validateContent(file, inspectHtml(raw)).includes('missing text: ' + clause));
+    assert.ok(validateContent(file, inspectHtml(raw)).includes('missing text: ' + clause), `${file}: ${clause}`);
   }
 });
 
-test('privacy and support pages reject regression to categorical no-video-titles diagnostic claim', () => {
+test('privacy and support pages reject regression to categorical video-title or video-ID claims and require full caveats', () => {
   for (const file of ['privacy.html', 'support.html']) {
     const html = read(file);
     assert.doesNotMatch(html, /\b(?:no|without)\s+video\s+titles\b/i);
-    const regressed = html.replace(
+    assert.doesNotMatch(html, /\bstrips\s+video\s+IDs\b/i);
+    const regressedTitles = html.replace(
       /words inside those quotes may remain in the error line/,
       'without video titles or channel details',
     );
-    const errors = validateContent(file, inspectHtml(regressed));
-    assert.ok(errors.includes('overstated redaction claim: video titles'), file);
+    assert.ok(validateContent(file, inspectHtml(regressedTitles)).includes('overstated redaction claim: video titles'), file);
+
+    const regressedIds = html.replace(
+      /redaction is partial[^)]*?unprefixed video IDs may remain/,
+      'strips video IDs and quoted text',
+    );
+    assert.ok(validateContent(file, inspectHtml(regressedIds)).includes('overstated redaction claim: video IDs'), file);
   }
+
+  const supportWithoutCondition = read('support.html').replace('if a video title contains double quotes, ', '');
+  assert.ok(
+    validateContent('support.html', inspectHtml(supportWithoutCondition)).includes(
+      'missing text: if a video title contains double quotes, words inside those quotes may remain in the error line',
+    ),
+  );
+
+  const privacy = read('privacy.html');
+  const unqualifiedOffDevice = privacy.replace(
+    /During ordinary batch processing, this content is processed only in your browser and is never transmitted off your device \(the only user-initiated exception is clicking "Report it to the developer", which sends diagnostic text in a pre-filled GitHub issue URL's <code>body<\/code> parameter as described under <a href="#reporting-problems">Problem reports and screenshots<\/a>\)\./,
+    'This content is processed only in your browser and is never transmitted off your device.',
+  );
+  const offDeviceErrors = validateContent('privacy.html', inspectHtml(unqualifiedOffDevice));
+  assert.ok(offDeviceErrors.includes('unqualified off-device claim'));
+
+  const unqualifiedLimitedUse = privacy.replace(
+    ' (except when you choose to open a pre-filled GitHub issue report as described above)',
+    '',
+  );
+  assert.ok(
+    validateContent('privacy.html', inspectHtml(unqualifiedLimitedUse)).includes(
+      'missing text: do not transfer user data to third parties (except when you choose to open a pre-filled GitHub issue report as described above)',
+    ),
+  );
+
+  const missingSummaryException = privacy.replace(
+    'the Extension opens a pre-filled GitHub issue URL carrying diagnostic text in its <code>body</code> parameter',
+    'everything stays local',
+  );
+  assert.ok(
+    validateContent('privacy.html', inspectHtml(missingSummaryException)).includes(
+      'missing text: the Extension opens a pre-filled GitHub issue URL carrying diagnostic text in its body parameter',
+    ),
+  );
 });
 
 test('published pack satisfies the schema and byte limit', () => {

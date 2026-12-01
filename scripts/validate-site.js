@@ -133,22 +133,37 @@ function inspectHtml(html) {
 
 function validateContent(file, page) {
   const date = 'Last updated: December 1, 2026';
+  const partialRedaction = 'redaction is partial — it masks UC/vid-prefixed IDs and paired double-quoted spans in the diagnostic snapshot, and masks only paired double-quoted spans in the Results error summary, so unprefixed video IDs may remain';
   const clauses = {
     'privacy.html': [
       date,
+      'the Extension opens a pre-filled GitHub issue URL carrying diagnostic text in its body parameter',
+      'During ordinary batch processing, this content is processed only in your browser and is never transmitted off your device (the only user-initiated exception is clicking "Report it to the developer"',
       'Problem reports and screenshots (only when you ask)',
+      partialRedaction,
       'if a video title itself contains double quotes, words inside those quotes may remain in the error line',
       'Limited Use',
+      'do not transfer user data to third parties (except when you choose to open a pre-filled GitHub issue report as described above)',
       'Content script on extensionpay.com',
       'body parameter',
     ],
     'privacy-spotify.html': [date, 'Limited Use', 'Spotify Podcast Batch Publisher', 'Content script on extensionpay.com'],
-    'support.html': ['words inside those quotes may remain in the error line', 'body parameter'],
+    'support.html': [
+      partialRedaction,
+      'if a video title contains double quotes, words inside those quotes may remain in the error line',
+      'body parameter',
+    ],
     'changelog.html': Array.from({ length: 6 }, (_, i) => 'v1.5.' + i),
   };
   const errors = (clauses[file] || []).filter(text => !page.text.includes(text)).map(text => `missing text: ${text}`);
   if (/\b(?:no|without)\s+video\s+titles\b/i.test(page.text)) {
     errors.push('overstated redaction claim: video titles');
+  }
+  if (/\bstrips\s+video\s+IDs\b/i.test(page.text)) {
+    errors.push('overstated redaction claim: video IDs');
+  }
+  if (file === 'privacy.html' && /\bis never transmitted off your device\s*\./i.test(page.text)) {
+    errors.push('unqualified off-device claim');
   }
   if (file === 'support.html') {
     for (const id of ['interval-scheduling', 'playlist-sorter', 'reporting']) {
